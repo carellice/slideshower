@@ -1,6 +1,6 @@
 {
-  "appId": "com.flaviocecca.slideshower",
-  "appName": "Slideshower",
+  "appId": "app.dslideshow",
+  "appName": "D Slideshow",
   "webDir": "app",
   "backgroundColor": "#0a0a12",
   "android": {

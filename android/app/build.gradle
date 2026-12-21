@@ -4,11 +4,11 @@ android {
     namespace = "com.flaviocecca.slideshower"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.flaviocecca.slideshower"
+        applicationId "app.dslideshow"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 10100
-        versionName "1.1.0"
+        versionCode 10200
+        versionName "1.2.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,8 +16,20 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    def keyFile = rootProject.file('../.release/dslideshow.jks')
+    if (keyFile.exists()) {
+        signingConfigs {
+            distribution {
+                storeFile keyFile
+                storePassword rootProject.file('../.release/password').text.trim()
+                keyAlias 'dslideshow'
+                keyPassword storePassword
+            }
+        }
+    }
     buildTypes {
         release {
+            if (keyFile.exists()) signingConfig signingConfigs.distribution
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

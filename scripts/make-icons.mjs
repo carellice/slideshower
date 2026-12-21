@@ -9,64 +9,27 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = (...p) => join(root, ...p);
 
-const defs = `
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#4E46F5"/>
-      <stop offset=".42" stop-color="#9A45FF"/>
-      <stop offset=".78" stop-color="#FF5A92"/>
-      <stop offset="1" stop-color="#FFA44A"/>
-    </linearGradient>
-    <radialGradient id="shine" cx=".22" cy=".12" r=".9">
-      <stop offset="0" stop-color="#fff" stop-opacity=".34"/>
-      <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="play" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#5B49F7"/>
-      <stop offset="1" stop-color="#F0559F"/>
-    </linearGradient>
-    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset="1" stop-color="#F1ECFF"/>
-    </linearGradient>
-    <filter id="lift" x="-30%" y="-30%" width="160%" height="170%">
-      <feDropShadow dx="0" dy="22" stdDeviation="26" flood-color="#2B0B6B" flood-opacity=".38"/>
-    </filter>
-    <filter id="plate" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#000" flood-opacity=".28"/>
-    </filter>
-  </defs>`;
-
-// Tre diapositive impilate + triangolo "play": il soggetto dell'icona.
+// Marchio D con una pila di diapositive e il tasto di riproduzione.
 const glyph = (scale = 1) => `
-  <g transform="translate(512 512) scale(${scale}) translate(-512 -472)">
-    <rect x="312" y="200" width="400" height="300" rx="50" fill="#fff" opacity=".28"/>
-    <rect x="272" y="268" width="480" height="340" rx="58" fill="#fff" opacity=".55"/>
-    <g filter="url(#lift)">
-      <rect x="232" y="345" width="560" height="400" rx="66" fill="url(#card)"/>
-    </g>
-    <path d="M474 474 L474 616 L598 545 Z" fill="url(#play)" stroke="url(#play)"
-          stroke-width="34" stroke-linejoin="round"/>
+  <g transform="translate(50 50) scale(${scale}) translate(-50 -50)" fill="#fff">
+    <path fill-rule="evenodd" d="M27 17 H48 A33 33 0 0 1 48 83 H27 Q21 83 21 77 V23 Q21 17 27 17 Z
+      M40 32 H57 A1.8 1.8 0 0 1 57 35.6 H40 A1.8 1.8 0 0 1 40 32 Z
+      M36 38 H61 A1.8 1.8 0 0 1 61 41.6 H36 A1.8 1.8 0 0 1 36 38 Z
+      M35 44 H62 Q66 44 66 48 V63 Q66 67 62 67 H35 Q31 67 31 63 V48 Q31 44 35 44 Z
+      M45 49 L56 55.5 L45 62 Z"/>
   </g>`;
-
-const svg = (body) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">${defs}${body}</svg>`;
-
-const plate = (x, size, rx, extra = '') => `
-  <g ${extra}>
-    <rect x="${x}" y="${x}" width="${size}" height="${size}" rx="${rx}" fill="url(#bg)"/>
-    <rect x="${x}" y="${x}" width="${size}" height="${size}" rx="${rx}" fill="url(#shine)"/>
-  </g>`;
-
+const svg = body => `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 100">
+  <defs><linearGradient id="bg" x2="0" y2="1">
+    <stop stop-color="#b66cea"/><stop offset=".58" stop-color="#a342e2"/><stop offset="1" stop-color="#6c2c98"/>
+  </linearGradient></defs>${body}</svg>`;
+const plate = (radius = 0) => `<rect width="100" height="100" rx="${radius}" fill="url(#bg)"/>`;
 const variants = {
-  // macOS: piastra 824px centrata con ombra, come da linee guida Apple
-  mac: svg(plate(100, 824, 186, 'filter="url(#plate)"') + glyph(0.8)),
-  // Windows / logo: piastra a tutto campo con angoli arrotondati
-  tile: svg(plate(0, 1024, 228) + glyph(1)),
-  // Android adaptive: sfondo pieno + soggetto dentro la zona sicura
-  androidBg: svg(`<rect width="1024" height="1024" fill="url(#bg)"/><rect width="1024" height="1024" fill="url(#shine)"/>`),
-  androidFg: svg(glyph(0.6)),
-  androidRound: svg(`<circle cx="512" cy="512" r="512" fill="url(#bg)"/><circle cx="512" cy="512" r="512" fill="url(#shine)"/>` + glyph(0.74)),
+  mac: svg(`<g transform="translate(9 9) scale(.82)">${plate(22)}${glyph(.94)}</g>`),
+  tile: svg(plate(22) + glyph(.94)),
+  catalog: svg(plate() + glyph(.94)),
+  androidBg: svg(plate()),
+  androidFg: svg(glyph(.707)),
+  androidRound: svg(plate(50) + glyph(.88)),
 };
 
 const png = (name, size) => sharp(Buffer.from(variants[name]), { density: 72 }).resize(size, size).png().toBuffer();
@@ -79,6 +42,7 @@ const save = async (file, name, size) => {
 mkdirSync(out('build'), { recursive: true });
 writeFileSync(out('build', 'icon.svg'), variants.tile);
 writeFileSync(out('app', 'assets', 'logo.svg'), variants.tile);
+await save(out('docs', 'icon.png'), 'catalog', 512);
 await save(out('build', 'icon.png'), 'mac', 1024);
 await save(out('app', 'assets', 'icon-256.png'), 'tile', 256);
 
@@ -126,6 +90,7 @@ if (existsSync(res)) {
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@mipmap/ic_launcher_background"/>
     <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+    <monochrome android:drawable="@mipmap/ic_launcher_foreground"/>
 </adaptive-icon>
 `;
   mkdirSync(join(res, 'mipmap-anydpi-v26'), { recursive: true });

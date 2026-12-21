@@ -12,6 +12,9 @@ const HEIC = new Set(['heic', 'heif']);
 const VID = new Set(['mp4', 'm4v', 'mov', 'webm', 'mkv', 'ogv', '3gp']);
 const isMac = process.platform === 'darwin';
 
+// Keep the existing Electron profile, including preferences and recent folders.
+app.setPath('userData', path.join(app.getPath('appData'), 'Slideshower'));
+
 let win = null;
 let blocker = null;
 
@@ -24,7 +27,7 @@ function createWindow() {
     minHeight: 420,
     show: false,
     backgroundColor: '#0a0a12',
-    title: 'Slideshower',
+    title: 'D Slideshow',
     titleBarStyle: isMac ? 'hiddenInset' : 'default',
     autoHideMenuBar: true,
     icon: isMac ? undefined : path.join(__dirname, '..', 'app', 'assets', 'icon-256.png'),

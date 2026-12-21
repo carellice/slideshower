@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="build/icon.png" width="160" alt="Logo di Slideshower">
+<img src="build/icon.png" width="160" alt="Logo di D Slideshow">
 
-# Slideshower
+# D Slideshow
 
 **Scegli una cartella. Al resto pensiamo noi.**
 
@@ -13,20 +13,23 @@ per **Mac**, **Windows** e **Android** — e anche direttamente nel browser.
 [![Download](https://img.shields.io/github/downloads/carellice/slideshower/total?label=download&color=ff5a92)](https://github.com/carellice/slideshower/releases/latest)
 [![Web app](https://img.shields.io/badge/web%20app-apri-ffa44a)](https://carellice.github.io/slideshower/)
 
-<img src="docs/home.png" width="760" alt="Schermata iniziale di Slideshower">
+<img src="docs/home.png" width="760" alt="Schermata iniziale di D Slideshow">
 
 </div>
 
 ## Download
 
+D Slideshow è il nuovo nome di Slideshower. Su Android la versione 1.2.0 si installa separatamente. La vecchia app e i suoi dati restano sul dispositivo. Nella nuova app seleziona di nuovo la cartella da mostrare.
+
+
 I collegamenti puntano sempre all'ultima versione pubblicata.
 
 | Sistema | Download | Note |
 |---|---|---|
-| 🍎 **Mac** (Apple Silicon: M1, M2, M3…) | [**Slideshower-mac-arm64.dmg**](https://github.com/carellice/slideshower/releases/latest/download/Slideshower-mac-arm64.dmg) | macOS 12 o successivo |
-| 🍎 **Mac** (Intel) | [**Slideshower-mac-x64.dmg**](https://github.com/carellice/slideshower/releases/latest/download/Slideshower-mac-x64.dmg) | macOS 12 o successivo |
-| 🪟 **Windows** (64 bit) | [**Slideshower-windows.zip**](https://github.com/carellice/slideshower/releases/latest/download/Slideshower-windows.zip) | Windows 10 o 11 |
-| 🤖 **Android** | [**Slideshower-android.apk**](https://github.com/carellice/slideshower/releases/latest/download/Slideshower-android.apk) | Android 7 o successivo |
+| 🍎 **Mac** (Apple Silicon: M1, M2, M3…) | [**D-Slideshow-mac-arm64.dmg**](https://github.com/carellice/slideshower/releases/latest/download/D-Slideshow-mac-arm64.dmg) | macOS 12 o successivo |
+| 🍎 **Mac** (Intel) | [**D-Slideshow-mac-x64.dmg**](https://github.com/carellice/slideshower/releases/latest/download/D-Slideshow-mac-x64.dmg) | macOS 12 o successivo |
+| 🪟 **Windows** (64 bit) | [**D-Slideshow-windows.zip**](https://github.com/carellice/slideshower/releases/latest/download/D-Slideshow-windows.zip) | Windows 10 o 11 |
+| 🤖 **Android** | [**D-Slideshow-android.apk**](https://github.com/carellice/slideshower/releases/latest/download/D-Slideshow-android.apk) | Android 7 o successivo |
 | 🌐 **Web app** | [**carellice.github.io/slideshower**](https://carellice.github.io/slideshower/) | nessuna installazione |
 
 Tutte le versioni: [pagina delle release](https://github.com/carellice/slideshower/releases/latest).
@@ -36,23 +39,23 @@ Tutte le versioni: [pagina delle release](https://github.com/carellice/slideshow
 <details>
 <summary><b>Mac</b></summary>
 
-1. Apri il file `.dmg` e trascina **Slideshower** nella cartella **Applicazioni**.
+1. Apri il file `.dmg` e trascina **D Slideshow** nella cartella **Applicazioni**.
 2. Apri il **Terminale** ed esegui questo comando (vedi la nota qui sotto):
 
    ```bash
-   xattr -cr /Applications/Slideshower.app
+   xattr -cr "/Applications/D Slideshow.app"
    ```
-3. Avvia Slideshower dalla cartella Applicazioni.
+3. Avvia D Slideshow dalla cartella Applicazioni.
 </details>
 
 > [!IMPORTANT]
-> **Mac: «Slideshower è danneggiato e non può essere aperto»**
+> **Mac: «D Slideshow è danneggiato e non può essere aperto»**
 >
 > L'app non è danneggiata: non è firmata con un certificato Apple a pagamento, quindi macOS blocca la copia scaricata da Internet.
 > Dopo averla trascinata in Applicazioni, apri il **Terminale** ed esegui una volta:
 >
 > ```bash
-> xattr -cr /Applications/Slideshower.app
+> xattr -cr "/Applications/D Slideshow.app"
 > ```
 >
 > Il comando toglie il contrassegno di "quarantena" che macOS applica ai file scaricati; non serve la password.
@@ -62,8 +65,8 @@ Tutte le versioni: [pagina delle release](https://github.com/carellice/slideshow
 <details>
 <summary><b>Windows</b></summary>
 
-1. Estrai lo zip in una cartella a tua scelta (per esempio `Documenti\Slideshower`).
-2. Avvia `Slideshower.exe`.
+1. Estrai lo zip in una cartella a tua scelta (per esempio `Documenti\D Slideshow`).
+2. Avvia `D Slideshow.exe`.
 3. Se compare l'avviso di SmartScreen, premi **Ulteriori informazioni → Esegui comunque**.
 </details>
 
@@ -169,6 +172,8 @@ Su Mac basta un doppio clic su [`rilascia.command`](rilascia.command). Lo script
 1. chiede il numero della nuova versione;
 2. compila i pacchetti per Mac (Apple Silicon e Intel), Windows e Android;
 3. salva il codice su GitHub, il che aggiorna anche la web app su GitHub Pages;
-4. **cancella le release precedenti** e pubblica quella nuova con i quattro pacchetti.
+4. pubblica quella nuova con i quattro pacchetti.
+
+Per la firma Android servono i file privati `.release/dslideshow.jks` e `.release/password`. Per una build locale di prova usa `npx cap sync android` e poi `./gradlew assembleDebug` nella cartella `android`.
 
 Richiede la [GitHub CLI](https://cli.github.com/) con l'accesso già effettuato (`gh auth login`).

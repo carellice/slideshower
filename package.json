@@ -1,7 +1,7 @@
 {
   "name": "slideshower",
-  "productName": "Slideshower",
-  "version": "1.1.0",
+  "productName": "D Slideshow",
+  "version": "1.2.0",
   "description": "Presentazioni automatiche di foto e video da una cartella",
   "author": "Flavio Cecca",
   "license": "UNLICENSED",
@@ -13,13 +13,13 @@
     "dist:mac": "electron-builder --mac",
     "dist:win": "electron-builder --win zip --x64",
     "android:sync": "cap sync android",
-    "android:apk": "cap sync android && cd android && ./gradlew assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk ../dist/Slideshower-android.apk",
+    "android:apk": "cap sync android && cd android && ./gradlew assembleRelease && mkdir -p ../dist && cp app/build/outputs/apk/release/app-release.apk ../dist/D-Slideshow-android.apk",
     "android:open": "cap open android",
     "dist:win:installer": "electron-builder --win nsis --x64"
   },
   "build": {
     "appId": "com.flaviocecca.slideshower",
-    "productName": "Slideshower",
+    "productName": "D Slideshow",
     "directories": {
       "output": "dist",
       "buildResources": "build"
@@ -41,7 +41,7 @@
           ]
         }
       ],
-      "artifactName": "Slideshower-mac-${arch}.${ext}"
+      "artifactName": "D-Slideshow-mac-${arch}.${ext}"
     },
     "win": {
       "icon": "build/icon.ico",
@@ -53,12 +53,12 @@
           ]
         }
       ],
-      "artifactName": "Slideshower-windows.${ext}"
+      "artifactName": "D-Slideshow-windows.${ext}"
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "artifactName": "Slideshower-windows-setup.${ext}"
+      "artifactName": "D-Slideshow-windows-setup.${ext}"
     }
   },
   "devDependencies": {

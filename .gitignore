@@ -4,3 +4,7 @@ dist/
 .claude/
 build/icon.iconset/
 *.log
+
+.release/
+*.jks
+*.keystore

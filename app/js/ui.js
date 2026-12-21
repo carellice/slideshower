@@ -420,7 +420,7 @@
     const reset = el('button', 'ghost', 'Ripristina impostazioni predefinite');
     reset.type = 'button';
     reset.addEventListener('click', () => { S.reset(); toast('Impostazioni ripristinate', 1600); });
-    foot.append(reset, el('p', 'version', `Slideshower ${Updater.current}`));
+    foot.append(reset, el('p', 'version', `D Slideshow ${Updater.current}`));
     body.append(foot);
   }
 
@@ -483,7 +483,7 @@
         set({
           android: 'Scaricato: conferma l’installazione nella finestra di sistema',
           desktop: Platform.os === 'darwin'
-            ? 'Scaricato: trascina Slideshower in Applicazioni e sostituisci la versione attuale'
+            ? 'Scaricato: trascina D Slideshow in Applicazioni e sostituisci la versione attuale'
             : 'Scaricato nella cartella Download: estrai lo zip e sostituisci la vecchia versione',
         }[Platform.kind] || 'Scaricato', 'Scarica di nuovo');
       } catch {
@@ -515,7 +515,7 @@
   function buildOnboard() {
     const touch = Platform.isTouch;
     const slides = [
-      { logo: true, title: 'Benvenuto in Slideshower',
+      { logo: true, title: 'Benvenuto in D Slideshow',
         text: 'Trasforma una cartella di foto e video in una presentazione automatica, in pochi secondi.' },
       { icon: 'folder', title: 'Scegli una cartella',
         text: `Premi «Scegli cartella»${Platform.canDrop ? ' oppure trascinala nella finestra' : ''}: la presentazione parte da sola.`

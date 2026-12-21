@@ -52,8 +52,8 @@ const Platform = (() => {
       isFullscreen: () => native.isFullscreen(),
       onFullscreenChange: (cb) => native.onFullscreen(cb),
       keepAwake: (on) => native.keepAwake(on),
-      updateAsset: native.os === 'darwin' ? `Slideshower-mac-${native.arch === 'arm64' ? 'arm64' : 'x64'}.dmg`
-        : native.os === 'win32' ? 'Slideshower-windows.zip' : null,
+      updateAsset: native.os === 'darwin' ? `D-Slideshow-mac-${native.arch === 'arm64' ? 'arm64' : 'x64'}.dmg`
+        : native.os === 'win32' ? 'D-Slideshow-windows.zip' : null,
       downloadUpdate: (url, onProgress) => native.downloadUpdate(url, onProgress),
       openExternal: (url) => native.openExternal(url),
     };
@@ -90,7 +90,7 @@ const Platform = (() => {
       keepAwake: (on) => call('keepAwake', { on }).catch(() => {}),
       onBack: (cb) => window.addEventListener('slideshowerBack', cb),
       exitApp: () => call('exitApp').catch(() => {}),
-      updateAsset: 'Slideshower-android.apk',
+      updateAsset: 'D-Slideshow-android.apk',
       async downloadUpdate(url, onProgress) {
         const on = (e) => onProgress(e.percent);
         window.addEventListener('slideshowerProgress', on);

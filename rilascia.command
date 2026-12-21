@@ -1,11 +1,11 @@
 #!/bin/zsh
 # ─────────────────────────────────────────────────────────────────────────────
-#  Slideshower · pubblicazione di una nuova versione (doppio clic per avviare)
+#  D Slideshow · pubblicazione di una nuova versione (doppio clic per avviare)
 #
 #  1. chiede il numero della nuova versione
 #  2. compila Mac (Apple Silicon + Intel), Windows e Android
 #  3. salva il codice su GitHub (aggiorna anche la web app su GitHub Pages)
-#  4. cancella le release vecchie e pubblica quella nuova con i 4 pacchetti
+#  4. pubblica quella nuova con i 4 pacchetti
 #
 #  Uso da terminale senza domande:  ./rilascia.command 1.2.0
 # ─────────────────────────────────────────────────────────────────────────────
@@ -40,7 +40,7 @@ JBR="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 # ── versione
 CURRENT=$(node -p "require('./package.json').version")
 SUGGESTED=$(node -p "const v='$CURRENT'.split('.').map(Number); v[2]++; v.join('.')")
-bold "Slideshower · nuova pubblicazione su github.com/$REPO"
+bold "D Slideshow · nuova pubblicazione su github.com/$REPO"
 print "Versione attuale: $CURRENT"
 if (( INTERACTIVE )); then
   read "VERSION?Nuova versione [$SUGGESTED]: "
@@ -55,8 +55,9 @@ if (( INTERACTIVE )); then
   read "OK?Pubblico la versione $VERSION e cancello le release precedenti? [s/N] "
   [[ "$OK" == [sSyY]* ]] || { print "Annullato."; exit 1; }
 fi
-NOTES=${NOTES:-"Slideshower $VERSION"}
+NOTES=${NOTES:-"D Slideshow $VERSION"}
 
+[[ -f .release/dslideshow.jks && -f .release/password ]] || { print "Firma Android mancante in .release"; exit 1; }
 step "Aggiorno il numero di versione"
 npm version "$VERSION" --no-git-tag-version --allow-same-version >/dev/null
 sed -i '' "s/APP_VERSION = '.*'/APP_VERSION = '$VERSION'/" app/js/version.js
@@ -72,10 +73,10 @@ npx electron-builder --mac --win
 
 step "Compilo Android"
 npx cap sync android
-(cd android && ./gradlew assembleDebug -q)
-cp android/app/build/outputs/apk/debug/app-debug.apk dist/Slideshower-android.apk
+(cd android && ./gradlew assembleRelease -q)
+cp android/app/build/outputs/apk/release/app-release.apk dist/D-Slideshow-android.apk
 
-FILES=(dist/Slideshower-mac-arm64.dmg dist/Slideshower-mac-x64.dmg dist/Slideshower-windows.zip dist/Slideshower-android.apk)
+FILES=(dist/D-Slideshow-mac-arm64.dmg dist/D-Slideshow-mac-x64.dmg dist/D-Slideshow-windows.zip dist/D-Slideshow-android.apk)
 for f in $FILES; do [[ -s "$f" ]] || { print -P "%F{red}Pacchetto mancante: $f%f"; exit 1; }; done
 ls -lh $FILES | awk '{print "  " $5 "  " $9}'
 
@@ -84,14 +85,8 @@ git add -A
 git diff --cached --quiet || git commit -q -m "Versione $VERSION"
 git push -q origin HEAD:main
 
-step "Cancello le release precedenti"
-for tag in $(gh release list --repo "$REPO" --limit 100 --json tagName -q '.[].tagName'); do
-  print "  elimino $tag"
-  gh release delete "$tag" --repo "$REPO" --yes --cleanup-tag
-done
-
 step "Pubblico la versione $VERSION"
-gh release create "v$VERSION" $FILES --repo "$REPO" --target main --title "Slideshower $VERSION" --notes "$NOTES" --latest
+gh release create "v$VERSION" $FILES --repo "$REPO" --target main --title "D Slideshow $VERSION" --notes "$NOTES" --latest
 print
 bold "Pubblicata: https://github.com/$REPO/releases/latest"
 (( INTERACTIVE )) && open "https://github.com/$REPO/releases/latest"
