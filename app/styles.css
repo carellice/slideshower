@@ -36,6 +36,15 @@ svg { width: 1em; height: 1em; display: block; }
 
 #app { position: fixed; inset: 0; overflow: hidden; }
 
+/* Android WebView precedenti a Chromium 87 ignorano inset. */
+@supports not (inset: 0) {
+  #app, #home, #player, #stage, .slide, .backdrop, .media, .media-el,
+  .hud, .scrim, .mini i, .mini-icon, .onboard { top: 0; right: 0; bottom: 0; left: 0; }
+  .aurora { top: -20%; right: -20%; bottom: -20%; left: -20%; }
+  .dragbar { top: 0; right: 0; left: 0; }
+  .dropzone { top: 14px; right: 14px; bottom: 14px; left: 14px; }
+}
+
 /* ───────────── sfondo animato ───────────── */
 .aurora { position: absolute; inset: -20%; filter: blur(90px) saturate(1.2); opacity: .55; transition: opacity .8s var(--ease); pointer-events: none; }
 .aurora i { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; will-change: transform; }

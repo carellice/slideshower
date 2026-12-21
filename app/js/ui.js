@@ -48,7 +48,8 @@
   function renderRecents() {
     const list = readRecents();
     $('recents').hidden = !list.length;
-    $('recentList').replaceChildren(...list.map((r, i) => {
+    $('recentList').textContent = '';
+    $('recentList').append(...list.map((r, i) => {
       const card = document.createElement('div');
       card.className = 'recent';
       card.style.setProperty('--i', i);

@@ -133,7 +133,8 @@ const Player = (() => {
   function mount(layer, el, item) {
     const c = { item, el, layer, kind: item.type, elapsed: 0, done: false, kb: null };
     el.className = 'media-el';
-    layer.holder.replaceChildren(el);
+    layer.holder.textContent = '';
+    layer.holder.append(el);
     if (c.kind === 'video') {
       applyAudio(el);
       el.addEventListener('ended', () => { if (cur === c) advance(); });
@@ -150,7 +151,7 @@ const Player = (() => {
   function unmount(c) {
     if (c.kb) { try { c.kb.cancel(); } catch {} }
     release(c.el);
-    if (c.el.parentNode === c.layer.holder) c.layer.holder.replaceChildren();
+    if (c.el.parentNode === c.layer.holder) c.el.remove();
   }
 
   async function go(n, dir = 1) {
