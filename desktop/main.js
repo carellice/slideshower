@@ -26,7 +26,7 @@ function createWindow() {
     minWidth: 420,
     minHeight: 420,
     show: false,
-    backgroundColor: '#0a0a12',
+    backgroundColor: '#050505',
     title: 'D Slideshow',
     titleBarStyle: isMac ? 'hiddenInset' : 'default',
     autoHideMenuBar: true,

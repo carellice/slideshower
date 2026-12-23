@@ -9,9 +9,9 @@
 Presentazioni automatiche di foto e video, fluide e personalizzabili,
 per **Mac**, **Windows** e **Android** — e anche direttamente nel browser.
 
-[![Ultima versione](https://img.shields.io/github/v/release/carellice/slideshower?label=versione&color=9a45ff)](https://github.com/carellice/slideshower/releases/latest)
-[![Download](https://img.shields.io/github/downloads/carellice/slideshower/total?label=download&color=ff5a92)](https://github.com/carellice/slideshower/releases/latest)
-[![Web app](https://img.shields.io/badge/web%20app-apri-ffa44a)](https://carellice.github.io/slideshower/)
+[![Ultima versione](https://img.shields.io/github/v/release/carellice/slideshower?label=versione&color=ffd84d)](https://github.com/carellice/slideshower/releases/latest)
+[![Download](https://img.shields.io/github/downloads/carellice/slideshower/total?label=download&color=ffb800)](https://github.com/carellice/slideshower/releases/latest)
+[![Web app](https://img.shields.io/badge/web%20app-apri-ffd84d)](https://carellice.github.io/slideshower/)
 
 <img src="docs/home.png" width="760" alt="Schermata iniziale di D Slideshow">
 

@@ -2,8 +2,8 @@
   "appId": "app.dslideshow",
   "appName": "D Slideshow",
   "webDir": "app",
-  "backgroundColor": "#0a0a12",
+  "backgroundColor": "#050505",
   "android": {
-    "backgroundColor": "#0a0a12"
+    "backgroundColor": "#050505"
   }
 }

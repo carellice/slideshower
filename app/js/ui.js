@@ -340,6 +340,8 @@
       wrap.append(seg);
       controls.push(() => {
         const i = Math.max(0, row.options.findIndex(([v]) => v === S.get(row.key)));
+        seg.classList.toggle('back', i < (seg._i || 0));   // il bordo verso cui va arriva prima
+        seg._i = i;
         seg.style.setProperty('--i', i);
         btns.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
       });
@@ -418,7 +420,7 @@
         .forEach(([k, d]) => { const s = el('span'); s.append(el('kbd', '', k), document.createTextNode(d)); keys.append(s); });
       foot.append(keys);
     }
-    const reset = el('button', 'ghost', 'Ripristina impostazioni predefinite');
+    const reset = el('button', 'btn small quiet', 'Ripristina impostazioni predefinite');
     reset.type = 'button';
     reset.addEventListener('click', () => { S.reset(); toast('Impostazioni ripristinate', 1600); });
     foot.append(reset, el('p', 'version', `D Slideshow ${Updater.current}`));
@@ -438,7 +440,7 @@
     const title = el('span', '', `Versione ${Updater.current}`);
     const status = el('small', '', 'Premi per cercare una nuova versione');
     text.append(title, status);
-    const btn = el('button', 'pill-btn', 'Controlla');
+    const btn = el('button', 'btn small quiet', 'Controlla');
     btn.type = 'button';
     const meter = el('div', 'meter');
     meter.append(el('i'));
@@ -516,7 +518,7 @@
   function buildOnboard() {
     const touch = Platform.isTouch;
     const slides = [
-      { logo: true, title: 'Benvenuto in D Slideshow',
+      { logo: true, title: 'Benvenuto in D\u00a0Slideshow',
         text: 'Trasforma una cartella di foto e video in una presentazione automatica, in pochi secondi.' },
       { icon: 'folder', title: 'Scegli una cartella',
         text: `Premi «Scegli cartella»${Platform.canDrop ? ' oppure trascinala nella finestra' : ''}: la presentazione parte da sola.`
@@ -562,9 +564,9 @@
     });
 
     const nav = el('div', 'ob-nav');
-    const back = el('button', 'ghost', 'Indietro');
+    const back = el('button', 'btn quiet ob-back', 'Indietro');
     back.type = 'button';
-    const next = el('button', 'ob-next');
+    const next = el('button', 'btn ob-next');
     next.type = 'button';
     nav.append(back, next);
     card.append(skip, view, dots, nav);
@@ -624,7 +626,7 @@
     const row = el('div', 'row update');
     const text = el('span', 'row-text');
     text.append(el('span', '', 'Introduzione'), el('small', '', 'La guida mostrata al primo avvio'));
-    const btn = el('button', 'pill-btn', 'Rivedi');
+    const btn = el('button', 'btn small quiet', 'Rivedi');
     btn.type = 'button';
     btn.addEventListener('click', showOnboard);
     row.append(text, btn);
@@ -662,13 +664,30 @@
     else Platform.exitApp();
   });
 
+  // ───────────── scena della home: pulviscolo e mazzo di foto che scorre
+  function buildScene() {
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    for (let i = 0; i < 34; i++) {
+      const m = el('i');
+      const size = rnd(1.5, 3.5);
+      m.style.cssText = `left:${rnd(0, 100)}%;width:${size}px;height:${size}px;animation-duration:${rnd(14, 30)}s;animation-delay:${rnd(-30, 0)}s`;
+      $('aurora').append(m);
+    }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const shots = [...document.querySelectorAll('.shot')];
+    setInterval(() => {
+      if (inPlayer() || document.hidden) return;
+      shots.forEach((s) => { s.dataset.pos = (+s.dataset.pos + shots.length - 1) % shots.length; });
+    }, 3400);
+  }
+
   // ───────────── avvio
   buildDrawer();
   buildOnboard();
   refreshControls();
   syncToggles();
   renderRecents();
-  requestAnimationFrame(() => app.classList.add('ready'));
+  buildScene();
   if (Platform.kind !== 'web') setTimeout(() => checkForUpdate(true), 2500);     // controllo silenzioso all'avvio
 
   (async () => {
